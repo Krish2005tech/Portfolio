@@ -18,9 +18,9 @@ module.exports = {
         accent: 'rgb(var(--color-accent) / <alpha-value>)',
       },
       fontFamily: {
-        display: ['"DM Serif Display"', 'serif'],
+        display: ['"Space Grotesk"', 'sans-serif'],
         body: ['Inter', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'monospace'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
     },
   },

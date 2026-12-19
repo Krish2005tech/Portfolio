@@ -1,23 +1,24 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Smooth anchor scrolling + offset for the fixed nav */
+/* Offset for the fixed nav (smooth scrolling is handled by Lenis) */
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 6rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 @layer base {
-  /* Theme-aware accent: dark brown in light mode, cyan in dark mode */
+  /* Theme-aware accent: blue in light mode, cyan in dark mode */
   :root {
-    --color-accent: 85 60 45; /* warm dark brown (#553c2d) */
+    --color-accent: 37 99 235; /* blue (#2563eb) */
   }
 
   .dark {

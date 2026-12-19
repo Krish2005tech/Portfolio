@@ -8,17 +8,17 @@ import { Leadership } from './components/Leadership/Leadership';
 import { Now } from './components/Now/Now';
 import { Contact } from './components/Contact/Contact';
 import { Footer } from './components/Footer/Footer';
-import { CursorFollower } from './components/CursorFollower/CursorFollower';
 import { ScrollProgress } from './components/ScrollProgress/ScrollProgress';
-import { GlobalBackground } from './components/GlobalBackground/GlobalBackground';
+import { useLenis } from './hooks/useLenis';
+import { NetworkBackground } from './components/NetworkBackground/NetworkBackground';
 import { ThemeToggle } from './components/ThemeToggle/ThemeToggle';
 
 function App() {
+  useLenis();
   return (
     <div className='min-h-screen relative'>
-      <GlobalBackground />
+      <NetworkBackground />
       <ScrollProgress />
-      <CursorFollower />
       <Navigation />
       <div className='fixed bottom-6 right-6 z-50 md:bottom-8 md:right-8'>
         <ThemeToggle />

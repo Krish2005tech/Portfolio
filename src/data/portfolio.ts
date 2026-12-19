@@ -1,4 +1,4 @@
-﻿export const portfolio = {
+export const portfolio = {
   name: 'Krish Teckchandani',
   role: 'Software Engineer / Builder',
   email: 'krish2005tech@gmail.com',
@@ -6,8 +6,8 @@
   links: {
     github: 'https://github.com/krish2005tech',
     linkedin: 'https://linkedin.com/in/krish-teckchandani',
-    linktree: 'LINKTREE_URL',
-    resume: '/resume.pdf'
+    linktree: 'https://links.krish.codes',
+    resume: 'https://resume.krish.codes/resume_krish_teckchandani.pdf'
   },
 
   hero: {
@@ -35,9 +35,10 @@
   work: [
     {
       title: 'VoidShare',
+      metric: 'End-to-end encrypted P2P',
       description:
         'Encrypted decentralized peer-to-peer file sharing system using WebRTC, featuring chunked file streaming, session recovery, secure communication, and a modular architecture designed for scalability and fault tolerance.',
-      techologies: [
+      technologies: [
         'React',
         'Node.js',
         'WebRTC',
@@ -51,9 +52,10 @@
     },
     {
       title: 'Skribix',
+      metric: '81% accuracy',
       description:
         'Hand-drawn sketch recognition pipeline combining classical computer vision techniques including HOG, BoVW, edge detection, PCA and SVM with CNN-based approaches, achieving 81% accuracy.',
-      techologies: [
+      technologies: [
         'Python',
         'OpenCV',
         'PCA',
@@ -65,9 +67,10 @@
     },
     {
       title: 'Sensor Array App',
+      metric: '95%+ anomaly precision',
       description:
         'Real-time environmental monitoring application for distributed gas-sensing hardware nodes, with live visualization across ESP32 and Raspberry Pi platforms and automated anomaly detection achieving 95%+ precision.',
-      techologies: [
+      technologies: [
         'React Native',
         'Expo',
         'Golang',
@@ -78,9 +81,10 @@
     },
     {
       title: 'Ignus/TEDx',
+      metric: '−34% load time · 10k+ users',
       description:
         'Contributed to the development, optimization, accessibility, and performance of official Ignus and TEDx IIT Jodhpur websites, reducing load time by 34% and optimizing the experience for 10,000+ users.',
-      techologies: [
+      technologies: [
         'React.js',
         'Next.js',
         'Tailwind CSS',

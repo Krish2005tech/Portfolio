@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { portfolio } from '../../data/portfolio';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { headingVariants, ruleVariants } from '../../lib/motion';
@@ -8,20 +8,14 @@ interface ProjectRowProps {
   title: string;
   description: string;
   technologies: string[];
+  metric?: string;
   index: number;
-  progress: MotionValue<number>;
 }
 
-const ProjectRow: React.FC<ProjectRowProps> = ({ title, description, technologies, index, progress }) => {
-  // Subtle parallax: each row drifts at a slightly different rate
-  const y = useTransform(progress, [0, 1], [Math.pow(-1, index) * 14, Math.pow(-1, index) * -14]);
+const ProjectRow: React.FC<ProjectRowProps> = ({ title, description, technologies, metric, index }) => {
 
   return (
-    <motion.div
-      style={{ y }}
-      className='group cursor-pointer'
-      data-cursor='project'
-    >
+    <div className='group'>
       <div className='border-b border-ink/10 dark:border-light/10 pb-8 mb-8 transition-colors duration-300'>
         <div className='flex items-baseline justify-between gap-4 pb-2'>
           <motion.h3
@@ -52,8 +46,11 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ title, description, technologie
         >
           {description}
         </motion.p>
+        {metric && (
+          <p className='font-mono text-sm text-accent mb-4'>&#9656; {metric}</p>
+        )}
         <motion.div
-          className='flex gap-2'
+          className='flex flex-wrap gap-2'
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.5 }}
@@ -66,17 +63,13 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ title, description, technologie
           ))}
         </motion.div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
 export const SelectedWork: React.FC = () => {
   const { ref, isVisible } = useScrollReveal();
   const show = isVisible ? 'visible' : 'hidden';
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start'],
-  });
 
   return (
     <section id='work' ref={ref} className='py-24 px-6 md:px-12 border-t border-ink/10 dark:border-light/10'>
@@ -130,9 +123,9 @@ export const SelectedWork: React.FC = () => {
             key={work.title}
             title={work.title}
             description={work.description}
-            technologies={work.techologies}
+            technologies={work.technologies}
+            metric={work.metric}
             index={i}
-            progress={scrollYProgress}
           />
         ))}
       </div>
