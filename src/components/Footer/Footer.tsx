@@ -1,5 +1,4 @@
 import React from 'react';
-import { portfolio } from '../../data/portfolio';
 
 export const Footer: React.FC = () => {
   return (
